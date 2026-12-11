@@ -1,0 +1,1 @@
+ALTER TABLE empleadores ADD COLUMN fecha_nacimiento DATE;

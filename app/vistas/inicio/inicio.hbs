@@ -1,0 +1,15 @@
+<div class="p-5 bg-body border rounded-3">
+  <h1 class="display-5 fw-bold">Portal de Empleos</h1>
+  {{#if usuarioActual}}
+  <p class="lead">
+    Bienvenido al portal de empleos.
+  </p>
+  <a class="btn btn-primary" href="/ofertas/nueva">Publicar oferta</a>
+  {{else}}
+  <p class="lead mb-0">
+    Para publicar ofertas laborales,
+    <a href="/registro">registrate</a> o
+    <a href="/login">iniciá sesión</a>.
+  </p>
+  {{/if}}
+</div>

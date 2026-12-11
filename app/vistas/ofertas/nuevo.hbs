@@ -1,0 +1,170 @@
+<div class="row justify-content-center">
+  <div class="col-md-10 col-lg-8">
+    <div class="card shadow-sm">
+      <div class="card-body p-4">
+
+        <h1 class="h3 mb-1">Publicar oferta</h1>
+
+        <p class="text-body-secondary mb-3">
+          Completá los datos de la oferta.
+        </p>
+
+        <p class="mb-4">
+          Suscripción:
+          <strong data-testid="suscripcion">{{suscripcion}}</strong>
+        </p>
+
+        {{#if error}}
+          <div class="alert alert-danger" role="alert">
+            {{error}}
+          </div>
+        {{/if}}
+
+        <form method="post" action="/ofertas">
+
+          <div class="mb-3">
+            <label for="titulo" class="form-label">Título</label>
+
+            <input
+              id="titulo"
+              name="titulo"
+              type="text"
+              value="{{nueva.titulo}}"
+              class="form-control{{#if errores.titulo}} is-invalid{{/if}}"
+              {{#if errores.titulo}}
+                aria-invalid="true"
+                aria-describedby="error-titulo"
+              {{/if}}
+            />
+
+            {{#if errores.titulo}}
+              <div
+                id="error-titulo"
+                class="invalid-feedback"
+                role="alert"
+              >
+                {{errores.titulo}}
+              </div>
+            {{/if}}
+          </div>
+
+          <div class="mb-3">
+            <label for="descripcion" class="form-label">Descripción</label>
+
+            <textarea
+              id="descripcion"
+              name="descripcion"
+              class="form-control{{#if errores.descripcion}} is-invalid{{/if}}"
+              rows="5"
+              {{#if errores.descripcion}}
+                aria-invalid="true"
+                aria-describedby="error-descripcion"
+              {{/if}}
+            >{{nueva.descripcion}}</textarea>
+
+            {{#if errores.descripcion}}
+              <div
+                id="error-descripcion"
+                class="invalid-feedback"
+                role="alert"
+              >
+                {{errores.descripcion}}
+              </div>
+            {{/if}}
+          </div>
+
+          <div class="mb-3">
+            <label for="ubicacion" class="form-label">Ubicación</label>
+
+            <input
+              id="ubicacion"
+              name="ubicacion"
+              type="text"
+              value="{{nueva.ubicacion}}"
+              class="form-control{{#if errores.ubicacion}} is-invalid{{/if}}"
+              {{#if errores.ubicacion}}
+                aria-invalid="true"
+                aria-describedby="error-ubicacion"
+              {{/if}}
+            />
+
+            {{#if errores.ubicacion}}
+              <div
+                id="error-ubicacion"
+                class="invalid-feedback"
+                role="alert"
+              >
+                {{errores.ubicacion}}
+              </div>
+            {{/if}}
+          </div>
+
+          <div class="mb-4">
+            <label for="edadMaxima" class="form-label">
+              Edad máxima (opcional)
+            </label>
+
+            <input
+              id="edadMaxima"
+              name="edadMaxima"
+              type="number"
+              step="1"
+              value="{{nueva.edadMaxima}}"
+              class="form-control{{#if errores.edadMaxima}} is-invalid{{/if}}"
+              placeholder="Ej: 35"
+              {{#if errores.edadMaxima}}
+                aria-invalid="true"
+                aria-describedby="error-edadMaxima"
+              {{/if}}
+            />
+
+            {{#if errores.edadMaxima}}
+              <div
+                id="error-edadMaxima"
+                class="invalid-feedback"
+                role="alert"
+              >
+                {{errores.edadMaxima}}
+              </div>
+            {{/if}}
+          </div>
+
+          <div class="mb-4">
+  <label for="remuneracion" class="form-label">
+    Remuneración (opcional)
+  </label>
+
+  <input
+    id="remuneracion"
+    name="remuneracion"
+    type="number"
+    step="any"
+    value="{{nueva.remuneracion}}"
+    class="form-control{{#if errores.remuneracion}} is-invalid{{/if}}"
+    placeholder="U$D"
+    {{#if errores.remuneracion}}
+      aria-invalid="true"
+      aria-describedby="error-remuneracion"
+    {{/if}}
+  />
+
+  {{#if errores.remuneracion}}
+    <div
+      id="error-remuneracion"
+      class="invalid-feedback"
+      role="alert"
+    >
+      {{errores.remuneracion}}
+    </div>
+  {{/if}}
+</div>
+
+          <button type="submit" class="btn btn-primary">
+            Publicar oferta
+          </button>
+
+        </form>
+      </div>
+    </div>
+  </div>
+</div>

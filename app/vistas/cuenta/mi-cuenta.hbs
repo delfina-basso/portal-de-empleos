@@ -1,0 +1,47 @@
+<div class="row justify-content-center">
+  <div class="col-md-10 col-lg-8">
+    <div class="card shadow-sm">
+      <div class="card-body p-4">
+        <h1 class="h3 mb-1">Mi Cuenta</h1>
+        <p class="text-body-secondary mb-4">Datos con los que te registraste</p>
+
+        <dl class="list-group list-group-flush mb-0">
+          <div class="dato-de-cuenta list-group-item d-flex px-0 py-3">
+            <dt class="col-4 fw-semibold text-body-secondary">Nombre</dt>
+            <dd class="col-8 mb-0">{{nombre}}</dd>
+          </div>
+          <div class="dato-de-cuenta list-group-item d-flex px-0 py-3">
+            <dt class="col-4 fw-semibold text-body-secondary">Apellido</dt>
+            <dd class="col-8 mb-0">{{apellido}}</dd>
+          </div>
+          <div class="dato-de-cuenta list-group-item d-flex px-0 py-3">
+            <dt class="col-4 fw-semibold text-body-secondary">Email</dt>
+            <dd class="col-8 mb-0">{{email}}</dd>
+          </div>
+          <div class="dato-de-cuenta list-group-item d-flex px-0 py-3">
+            <dt class="col-4 fw-semibold text-body-secondary">Fecha de nacimiento</dt>
+            <dd class="col-8 mb-0">{{fechaNacimiento}}</dd>
+          </div>
+          <div class="dato-de-cuenta list-group-item d-flex px-0 py-3">
+            <dt class="col-4 fw-semibold text-body-secondary">Tipo de suscripción</dt>
+            <dd class="col-8 mb-0">{{suscripcion}}</dd>
+          </div>
+        </dl>
+      </div>
+    </div>
+        <div class="card shadow-sm mt-4">
+      <div class="card-body p-4">
+        <h2 class="h3 mb-1">Facturación</h2>
+        <p class="text-body-secondary mb-4">Lo que adeudás por tu suscripción</p>
+
+        <dl class="list-group list-group-flush mb-0">
+          <div class="dato-de-facturacion list-group-item d-flex px-0 py-3">
+            <dt class="col-4 fw-semibold text-body-secondary">Total adeudado</dt>
+            <dd class="col-8 mb-0">{{totalAdeudado}}</dd>
+          </div>
+        </dl>
+        <p class="explicacion-de-facturacion text-secondary mt-3 mb-0">{{explicacionDelTotal}}</p>
+      </div>
+    </div>
+  </div>
+</div>

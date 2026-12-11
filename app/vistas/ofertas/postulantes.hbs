@@ -1,0 +1,41 @@
+<div class="card shadow-sm">
+  <div class="card-body p-4">
+    <a href="/mis-ofertas" class="d-inline-block mb-4">← Volver a Mis ofertas</a>
+
+    <h1 class="h3 mb-2">{{tituloOferta}}</h1>
+    <p class="text-body-secondary small mb-2">{{ubicacionOferta}}</p>
+    <p class="mb-0">{{descripcionOferta}}</p>
+
+    <hr>
+
+    <h2 class="h5 mb-3">Postulantes ({{postulantes.length}})</h2>
+
+    <table class="table border mb-0">
+      <thead class="table-light">
+        <tr>
+          <th>Fecha de postulación</th>
+          <th>Nombre</th>
+          <th>Apellido</th>
+          <th>Detalle</th>
+        </tr>
+      </thead>
+      <tbody>
+        {{#each postulantes}}
+        <tr class="postulante">
+          <td class="postulante-fecha">{{fecha}}</td>
+          <td class="postulante-nombre">{{nombre}}</td>
+          <td class="postulante-apellido">{{apellido}}</td>
+          <td>
+            <a href="/mis-ofertas/{{../idOferta}}/postulantes/{{id}}" class="btn btn-outline-primary btn-sm">Ver
+              detalle</a>
+          </td>
+        </tr>
+        {{else}}
+        <tr>
+          <td colspan="4" class="text-center text-body-secondary py-4">Todavía no hay postulantes para esta oferta.</td>
+        </tr>
+        {{/each}}
+      </tbody>
+    </table>
+  </div>
+</div>

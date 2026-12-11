@@ -1,0 +1,64 @@
+<div class="row justify-content-center">
+  <div class="col-md-8 col-lg-6">
+    <div class="card shadow-sm">
+      <div class="card-body p-4">
+        <h1 class="h3 mb-1">Postularme</h1>
+        <p class="text-body-secondary mb-4" data-testid="oferta-de-la-postulacion">{{tituloOferta}} · {{ubicacionOferta}}</p>
+
+        <form method="post" action="/ofertas/{{idOferta}}/postulacion">
+          <div class="row">
+            <div class="col-sm-6 mb-3">
+              <label for="nombre" class="form-label">Nombre</label>
+              <input id="nombre" name="nombre" value="{{nueva.nombre}}" class="form-control{{#if errores.nombre}} is-invalid{{/if}}" {{#if errores.nombre}}aria-invalid="true" aria-describedby="error-nombre"{{/if}} />
+              {{#if errores.nombre}}
+                <div id="error-nombre" class="invalid-feedback" role="alert">{{errores.nombre}}</div>
+              {{/if}}
+            </div>
+            <div class="col-sm-6 mb-3">
+              <label for="apellido" class="form-label">Apellido</label>
+              <input id="apellido" name="apellido" value="{{nueva.apellido}}" class="form-control{{#if errores.apellido}} is-invalid{{/if}}" {{#if errores.apellido}}aria-invalid="true" aria-describedby="error-apellido"{{/if}} />
+              {{#if errores.apellido}}
+                <div id="error-apellido" class="invalid-feedback" role="alert">{{errores.apellido}}</div>
+              {{/if}}
+            </div>
+          </div>
+          <div class="mb-3">
+            <label for="mail" class="form-label">Mail</label>
+            <input id="mail" name="mail" type="email" autocomplete="email" maxlength="254" value="{{nueva.mail}}" class="form-control{{#if errores.mail}} is-invalid{{/if}}" {{#if errores.mail}}aria-invalid="true" aria-describedby="error-mail"{{/if}} />
+            {{#if errores.mail}}
+              <div id="error-mail" class="invalid-feedback" role="alert">{{errores.mail}}</div>
+            {{/if}}
+          </div>
+          <div class="mb-3">
+  <label for="fechaNacimiento" class="form-label">Fecha de nacimiento</label>
+  <input
+    id="fechaNacimiento"
+    name="fechaNacimiento"
+    type="date"
+    autocomplete="bday"
+    value="{{nueva.fechaNacimiento}}"
+    required
+    class="form-control{{#if errores.fechaNacimiento}} is-invalid{{/if}}"
+    {{#if errores.fechaNacimiento}}aria-invalid="true" aria-describedby="error-fechaNacimiento"{{/if}}
+  />
+  {{#if errores.fechaNacimiento}}
+    <div id="error-fechaNacimiento" class="invalid-feedback" role="alert">{{errores.fechaNacimiento}}</div>
+  {{/if}}
+</div>
+          <div class="mb-4">
+            <label for="cv" class="form-label">CV</label>
+            <input id="cv" name="cv" value="{{nueva.cv}}" class="form-control{{#if errores.cv}} is-invalid{{/if}}" {{#if errores.cv}}aria-invalid="true" aria-describedby="error-cv"{{else}}aria-describedby="ayuda-cv"{{/if}} />
+            <div id="ayuda-cv" class="form-text">Link a tu CV (LinkedIn, Google Docs, etc.)</div>
+            {{#if errores.cv}}
+              <div id="error-cv" class="invalid-feedback" role="alert">{{errores.cv}}</div>
+            {{/if}}
+          </div>
+          {{#if error}}
+            <div class="alert alert-danger" role="alert">{{error}}</div>
+          {{/if}}
+          <button type="submit" class="btn btn-primary w-100">Enviar postulación</button>
+        </form>
+      </div>
+    </div>
+  </div>
+</div>

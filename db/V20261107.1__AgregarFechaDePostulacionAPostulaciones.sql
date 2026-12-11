@@ -1,0 +1,1 @@
+ALTER TABLE postulaciones ADD COLUMN fecha_postulacion TIMESTAMP WITH TIME ZONE NOT NULL DEFAULT now();

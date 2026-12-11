@@ -1,0 +1,2 @@
+ALTER TABLE ofertas
+    ALTER COLUMN titulo TYPE VARCHAR(50);
